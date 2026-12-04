@@ -1,6 +1,6 @@
 [package]
 name = "mqtt-protocol-core"
-version = "0.7.9"
+version = "0.7.10"
 edition = "2021"
 rust-version = "1.86.0"
 license = "MIT"
@@ -18,7 +18,6 @@ std = [
     "serde/std",
     "serde_json/std",
     "arrayvec/std",
-    "once_cell/std",
     "num-traits/std",
     "indexmap/std",
     "num_enum/std",
@@ -43,7 +42,6 @@ serde_json = { version = "1.0", default-features = false, features = [
     "alloc",
 ] } # JSON serialization for Display implementations
 arrayvec = { version = "0.7", default-features = false }
-once_cell = { version = "1.18", default-features = false }
 num-traits = { version = "0.2", default-features = false }
 indexmap = { version = "2", default-features = false }
 hashbrown = { version = "0.15", default-features = false, features = [
