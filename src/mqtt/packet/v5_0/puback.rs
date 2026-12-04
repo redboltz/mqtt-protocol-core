@@ -35,7 +35,6 @@ use getset::{CopyGetters, Getters};
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::property::PropertiesToContinuousBuffer;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::IsPacketId;
 #[cfg(feature = "std")]
@@ -805,29 +804,6 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// `GenericPacketDisplay` implementation for `GenericPuback`.
-///
-/// Provides formatted display capabilities for the PUBACK packet
-/// that can be used by the generic packet display system.
-/// This enables consistent formatting across all packet types.
-///
-/// # Trait Methods
-///
-/// - `fmt_debug()`: Debug formatting (JSON output)
-/// - `fmt_display()`: Display formatting (JSON output)
-impl<PacketIdType> GenericPacketDisplay for GenericPuback<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

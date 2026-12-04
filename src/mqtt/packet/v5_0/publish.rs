@@ -40,7 +40,6 @@ use crate::mqtt::packet::property::PropertiesToContinuousBuffer;
 use crate::mqtt::packet::qos::Qos;
 use crate::mqtt::packet::topic_alias_send::TopicAliasType;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 #[cfg(feature = "std")]
 use crate::mqtt::packet::PropertiesToBuffers;
@@ -1534,40 +1533,6 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Generic packet display trait implementation for PUBLISH packets
-///
-/// Provides the display interface used by the generic packet handling system.
-impl<PacketIdType> GenericPacketDisplay for GenericPublish<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    /// Formats the packet for debug display
-    ///
-    /// # Parameters
-    ///
-    /// - `f`: The formatter to write to
-    ///
-    /// # Returns
-    ///
-    /// Formatting result
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    /// Formats the packet for display
-    ///
-    /// # Parameters
-    ///
-    /// - `f`: The formatter to write to
-    ///
-    /// # Returns
-    ///
-    /// Formatting result
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

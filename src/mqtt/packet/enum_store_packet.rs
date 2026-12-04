@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-use crate::mqtt::packet::enum_packet::{GenericPacket, GenericPacketDisplay, GenericPacketTrait};
+use crate::mqtt::packet::enum_packet::{GenericPacket, GenericPacketTrait};
 use crate::mqtt::packet::qos::Qos;
 use crate::mqtt::packet::v3_1_1;
 use crate::mqtt::packet::v5_0;
@@ -42,6 +42,9 @@ pub enum ResponsePacket {
     V5_0Pubcomp,
 }
 
+// `from = false` because the TryFrom impls below take the place of From.
+#[whichever::dispatch(whichever::foreign::Debug, from = false)]
+#[whichever::dispatch(whichever::foreign::Display, from = false)]
 #[derive(Serialize, Clone, PartialEq, Eq)]
 pub enum GenericStorePacket<PacketIdType>
 where
@@ -55,24 +58,6 @@ where
 
 // Type alias for commonly used u16 PacketIdType
 pub type StorePacket = GenericStorePacket<u16>;
-
-impl<PacketIdType> core::fmt::Debug for GenericStorePacket<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_debug(f)
-    }
-}
-
-impl<PacketIdType> core::fmt::Display for GenericStorePacket<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_display(f)
-    }
-}
 
 impl<PacketIdType> GenericPacketTrait for GenericStorePacket<PacketIdType>
 where
@@ -103,29 +88,6 @@ where
             GenericStorePacket::V3_1_1Pubrel(p) => p.to_buffers(),
             GenericStorePacket::V5_0Publish(p) => p.to_buffers(),
             GenericStorePacket::V5_0Pubrel(p) => p.to_buffers(),
-        }
-    }
-}
-
-impl<PacketIdType> GenericPacketDisplay for GenericStorePacket<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.fmt_debug(f),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.fmt_debug(f),
-            GenericStorePacket::V5_0Publish(p) => p.fmt_debug(f),
-            GenericStorePacket::V5_0Pubrel(p) => p.fmt_debug(f),
-        }
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.fmt_display(f),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.fmt_display(f),
-            GenericStorePacket::V5_0Publish(p) => p.fmt_display(f),
-            GenericStorePacket::V5_0Pubrel(p) => p.fmt_display(f),
         }
     }
 }

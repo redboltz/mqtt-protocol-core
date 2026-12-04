@@ -34,7 +34,6 @@ use getset::{CopyGetters, Getters};
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::property::PropertiesToContinuousBuffer;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 #[cfg(feature = "std")]
 use crate::mqtt::packet::PropertiesToBuffers;
@@ -720,34 +719,6 @@ impl GenericPacketTrait for Disconnect {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implements the generic packet display trait for DISCONNECT packets
-///
-/// This trait provides a common display interface for all MQTT packet types,
-/// enabling consistent formatting across different packet implementations.
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::packet::GenericPacketDisplay;
-///
-/// let disconnect = mqtt::packet::v5_0::Disconnect::builder()
-///     .build()
-///     .unwrap();
-///
-/// // Format through the generic trait
-/// println!("{}", disconnect);
-/// ```
-impl GenericPacketDisplay for Disconnect {
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

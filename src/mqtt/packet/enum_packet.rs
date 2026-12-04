@@ -51,13 +51,36 @@ pub trait GenericPacketTrait {
     fn to_buffers(&self) -> Vec<IoSlice<'_>>;
 }
 
-#[enum_dispatch]
+/// Formatting through one trait, kept for existing callers.
+///
+/// Every packet type, `GenericPacket` and `GenericStorePacket` implement
+/// `Debug` and `Display` themselves, so this trait is implemented for every
+/// type that has both.
+#[deprecated(note = "packets implement `Debug` and `Display`; use `{:?}` and `{}`")]
 pub trait GenericPacketDisplay {
     fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result;
     fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result;
 }
 
-#[enum_dispatch(GenericPacketTrait, GenericPacketDisplay)]
+#[allow(deprecated)]
+impl<T> GenericPacketDisplay for T
+where
+    T: core::fmt::Debug + core::fmt::Display + ?Sized,
+{
+    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Debug::fmt(self, f)
+    }
+
+    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Display::fmt(self, f)
+    }
+}
+
+// enum_dispatch cannot forward Debug and Display, so whichever does.
+// `from = false` because enum_dispatch already writes the From impls.
+#[enum_dispatch(GenericPacketTrait)]
+#[whichever::dispatch(whichever::foreign::Debug, from = false)]
+#[whichever::dispatch(whichever::foreign::Display, from = false)]
 #[derive(Serialize, Clone, PartialEq, Eq)]
 pub enum GenericPacket<PacketIdType>
 where
@@ -97,24 +120,6 @@ where
 
 // Type alias for commonly used u16 PacketIdType
 pub type Packet = GenericPacket<u16>;
-
-impl<PacketIdType> core::fmt::Debug for GenericPacket<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_debug(f)
-    }
-}
-
-impl<PacketIdType> core::fmt::Display for GenericPacket<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_display(f)
-    }
-}
 
 impl<PacketIdType> GenericPacket<PacketIdType>
 where

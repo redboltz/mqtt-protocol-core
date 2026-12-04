@@ -2,7 +2,7 @@
 name = "mqtt-protocol-core"
 version = "0.7.9"
 edition = "2021"
-rust-version = "1.86.0"
+rust-version = "1.88.0"
 license = "MIT"
 authors = ["Takatoshi Kondo <redboltz@gmail.com>"]
 description = "A Sans-I/O style MQTT protocol library for Rust that supports both MQTT v5.0 and v3.1.1."
@@ -62,6 +62,7 @@ derive_builder = { version = "0.20", default-features = false, features = [
 ] }
 getset = "0.1.5"
 enum_dispatch = "0.3"
+whichever = { version = "0.9.1", default-features = false }
 foldhash = { version = "0.2.0", default-features = false }
 
 # logging

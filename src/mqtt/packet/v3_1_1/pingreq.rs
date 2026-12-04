@@ -31,7 +31,6 @@ use serde::Serialize;
 
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::result_code::MqttError;
 
@@ -434,24 +433,5 @@ impl GenericPacketTrait for Pingreq {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implements the generic packet display trait for PINGREQ packets
-///
-/// This trait provides a common interface for formatting MQTT packets,
-/// allowing them to be displayed consistently across different packet types.
-///
-/// # Methods
-///
-/// - `fmt_debug()`: Debug formatting
-/// - `fmt_display()`: Display formatting
-impl GenericPacketDisplay for Pingreq {
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
