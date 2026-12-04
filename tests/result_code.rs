@@ -196,6 +196,7 @@ fn test_mqtt_error_from_uninitialized_field_error() {
 
 #[test]
 #[should_panic(expected = "internal error: entered unreachable code")]
+#[allow(unreachable_code)]
 fn test_mqtt_error_from_infallible() {
     // This test verifies that From<Infallible> panics with unreachable!()
     // Since Infallible can never be instantiated, this simulates the unreachable path

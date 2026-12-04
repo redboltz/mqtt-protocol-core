@@ -36,7 +36,6 @@ use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::property::PropertiesToContinuousBuffer;
 use crate::mqtt::packet::v5_0::common::validate_share_name;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::IsPacketId;
 #[cfg(feature = "std")]
@@ -818,24 +817,6 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Generic packet display trait implementation for SUBSCRIBE packets
-///
-/// Provides unified display formatting for packet types, supporting both
-/// debug and display formatting through a common interface. This is used
-/// by the packet handling infrastructure for consistent logging and debugging.
-impl<PacketIdType> GenericPacketDisplay for GenericSubscribe<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

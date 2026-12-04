@@ -41,7 +41,9 @@ mod packet_id;
 pub use self::packet_id::{IntoPacketId, IsPacketId};
 pub mod v3_1_1;
 pub mod v5_0;
-pub use self::enum_packet::{GenericPacket, GenericPacketDisplay, GenericPacketTrait, Packet};
+#[allow(deprecated)]
+pub use self::enum_packet::GenericPacketDisplay;
+pub use self::enum_packet::{GenericPacket, GenericPacketTrait, Packet};
 pub use self::enum_store_packet::{GenericStorePacket, ResponsePacket, StorePacket};
 pub use self::property::PayloadFormat;
 mod json_bin_encode;

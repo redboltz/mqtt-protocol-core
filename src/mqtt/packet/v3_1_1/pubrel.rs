@@ -34,7 +34,6 @@ use getset::{CopyGetters, Getters};
 
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::IsPacketId;
 use crate::mqtt::result_code::MqttError;
@@ -720,28 +719,5 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Generic packet display trait implementation for PUBREL packets.
-///
-/// This implementation provides generic display formatting capabilities
-/// that can be used by the MQTT protocol library framework for consistent
-/// packet representation across different display contexts.
-///
-/// # Methods
-///
-/// - `fmt_debug()`: Provides debug formatting via the Debug trait
-/// - `fmt_display()`: Provides display formatting via the Display trait
-impl<PacketIdType> GenericPacketDisplay for GenericPubrel<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }

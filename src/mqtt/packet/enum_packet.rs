@@ -51,13 +51,35 @@ pub trait GenericPacketTrait {
     fn to_buffers(&self) -> Vec<IoSlice<'_>>;
 }
 
-#[enum_dispatch]
+/// Formatting helpers equivalent to [`core::fmt::Debug`] and [`core::fmt::Display`].
+///
+/// This trait is implemented for every type that implements both `Debug` and
+/// `Display`, so all packet types and the packet enums provide it automatically.
+/// It is kept only for backward compatibility and will be removed in the next
+/// breaking release. Use `Debug` and `Display` directly.
+#[deprecated(
+    note = "all packet types implement `Debug` and `Display`; use `{:?}` and `{}` instead. This trait will be removed in the next breaking release."
+)]
 pub trait GenericPacketDisplay {
     fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result;
     fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result;
 }
 
-#[enum_dispatch(GenericPacketTrait, GenericPacketDisplay)]
+#[allow(deprecated)]
+impl<T> GenericPacketDisplay for T
+where
+    T: core::fmt::Debug + core::fmt::Display + ?Sized,
+{
+    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Debug::fmt(self, f)
+    }
+
+    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Display::fmt(self, f)
+    }
+}
+
+#[enum_dispatch(GenericPacketTrait)]
 #[derive(Serialize, Clone, PartialEq, Eq)]
 pub enum GenericPacket<PacketIdType>
 where
@@ -98,12 +120,50 @@ where
 // Type alias for commonly used u16 PacketIdType
 pub type Packet = GenericPacket<u16>;
 
+/// Expands to a `match` over every [`GenericPacket`] variant that binds the inner
+/// packet to `$p` and evaluates `$body` for it.
+macro_rules! generic_packet_dispatch {
+    ($value:expr, $p:ident => $body:expr) => {
+        match $value {
+            GenericPacket::V3_1_1Connect($p) => $body,
+            GenericPacket::V3_1_1Connack($p) => $body,
+            GenericPacket::V3_1_1Subscribe($p) => $body,
+            GenericPacket::V3_1_1Suback($p) => $body,
+            GenericPacket::V3_1_1Unsubscribe($p) => $body,
+            GenericPacket::V3_1_1Unsuback($p) => $body,
+            GenericPacket::V3_1_1Publish($p) => $body,
+            GenericPacket::V3_1_1Puback($p) => $body,
+            GenericPacket::V3_1_1Pubrec($p) => $body,
+            GenericPacket::V3_1_1Pubrel($p) => $body,
+            GenericPacket::V3_1_1Pubcomp($p) => $body,
+            GenericPacket::V3_1_1Disconnect($p) => $body,
+            GenericPacket::V3_1_1Pingreq($p) => $body,
+            GenericPacket::V3_1_1Pingresp($p) => $body,
+            GenericPacket::V5_0Connect($p) => $body,
+            GenericPacket::V5_0Connack($p) => $body,
+            GenericPacket::V5_0Subscribe($p) => $body,
+            GenericPacket::V5_0Suback($p) => $body,
+            GenericPacket::V5_0Unsubscribe($p) => $body,
+            GenericPacket::V5_0Unsuback($p) => $body,
+            GenericPacket::V5_0Publish($p) => $body,
+            GenericPacket::V5_0Puback($p) => $body,
+            GenericPacket::V5_0Pubrec($p) => $body,
+            GenericPacket::V5_0Pubrel($p) => $body,
+            GenericPacket::V5_0Pubcomp($p) => $body,
+            GenericPacket::V5_0Disconnect($p) => $body,
+            GenericPacket::V5_0Pingreq($p) => $body,
+            GenericPacket::V5_0Pingresp($p) => $body,
+            GenericPacket::V5_0Auth($p) => $body,
+        }
+    };
+}
+
 impl<PacketIdType> core::fmt::Debug for GenericPacket<PacketIdType>
 where
     PacketIdType: IsPacketId + Serialize,
 {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_debug(f)
+        generic_packet_dispatch!(self, p => core::fmt::Debug::fmt(p, f))
     }
 }
 
@@ -112,7 +172,7 @@ where
     PacketIdType: IsPacketId + Serialize,
 {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_display(f)
+        generic_packet_dispatch!(self, p => core::fmt::Display::fmt(p, f))
     }
 }
 
