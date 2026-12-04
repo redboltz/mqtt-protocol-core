@@ -33,7 +33,6 @@ use getset::{CopyGetters, Getters};
 
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::result_code::ConnectReturnCode;
 use crate::mqtt::result_code::MqttError;
@@ -781,56 +780,5 @@ impl GenericPacketTrait for Connack {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implementation of `GenericPacketDisplay` for generic formatting operations
-///
-/// Provides a common interface for formatting operations that can be used generically
-/// across different MQTT packet types. This enables uniform display handling in
-/// collections and generic contexts.
-///
-/// This trait is useful when implementing logging systems, debugging tools, or
-/// user interfaces that need to display various MQTT packet types in a consistent
-/// manner without knowing the specific packet type at compile time.
-///
-/// # Methods
-///
-/// - `fmt_debug()`: Delegates to the Debug trait implementation
-/// - `fmt_display()`: Delegates to the Display trait implementation
-///
-/// Both methods produce JSON-formatted output for consistency and readability.
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::packet::GenericPacketDisplay;
-/// use mqtt_protocol_core::mqtt::result_code::ConnectReturnCode;
-///
-/// let connack = mqtt::packet::v3_1_1::Connack::builder()
-///     .session_present(false)
-///     .return_code(ConnectReturnCode::Accepted)
-///     .build()
-///     .unwrap();
-///
-/// // Use generic display methods
-/// let debug_output = format!("{connack:?}");
-/// let display_output = format!("{}", connack);
-///
-/// // Can be used in generic contexts
-/// fn log_packet<T: GenericPacketDisplay>(packet: &T) {
-///     println!("Packet: {}", packet); // Uses fmt_display
-/// }
-///
-/// log_packet(&connack);
-/// ```
-impl GenericPacketDisplay for Connack {
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }

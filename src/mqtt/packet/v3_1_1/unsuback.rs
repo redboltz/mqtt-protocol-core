@@ -34,7 +34,6 @@ use getset::{CopyGetters, Getters};
 
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::IsPacketId;
 use crate::mqtt::result_code::MqttError;
@@ -609,38 +608,5 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// GenericPacketDisplay implementation for GenericUnsuback
-///
-/// Provides standardized display formatting for UNSUBACK packets through the
-/// GenericPacketDisplay trait. This allows consistent formatting across
-/// different packet types in the library.
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::packet::GenericPacketDisplay;
-///
-/// let unsuback = mqtt::packet::v3_1_1::Unsuback::builder()
-///     .packet_id(42u16)
-///     .build()
-///     .unwrap();
-///
-/// // Use trait methods for consistent formatting
-/// println!("{}", format_args!("{}", unsuback));
-/// ```
-impl<PacketIdType> GenericPacketDisplay for GenericUnsuback<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }

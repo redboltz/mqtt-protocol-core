@@ -7,7 +7,6 @@ license = "MIT"
 authors = ["Takatoshi Kondo <redboltz@gmail.com>"]
 description = "A Sans-I/O style MQTT protocol library for Rust that supports both MQTT v5.0 and v3.1.1."
 repository = "https://github.com/redboltz/mqtt-protocol-core"
-homepage = "https://github.com/redboltz/mqtt-protocol-core"
 documentation = "https://docs.rs/mqtt-protocol-core"
 readme = "README.md"
 keywords = ["mqtt", "protocol", "networking", "iot", "sans-io"]
@@ -18,9 +17,7 @@ default = ["std"]
 std = [
     "serde/std",
     "serde_json/std",
-    "thiserror/std",
     "arrayvec/std",
-    "strum/std",
     "once_cell/std",
     "num-traits/std",
     "indexmap/std",
@@ -45,11 +42,7 @@ serde = { version = "1.0", default-features = false, features = [
 serde_json = { version = "1.0", default-features = false, features = [
     "alloc",
 ] } # JSON serialization for Display implementations
-thiserror = { version = "2.0", default-features = false } # Error handling
-delegate = "0.13"
 arrayvec = { version = "0.7", default-features = false }
-strum = { version = "0.27", default-features = false }
-strum_macros = "0.27"
 once_cell = { version = "1.18", default-features = false }
 num-traits = { version = "0.2", default-features = false }
 indexmap = { version = "2", default-features = false }
@@ -60,7 +53,7 @@ num_enum = { version = "0.7", default-features = false }
 derive_builder = { version = "0.20", default-features = false, features = [
     "alloc",
 ] }
-getset = "0.1.5"
+getset = "0.1.7"
 enum_dispatch = "0.3"
 foldhash = { version = "0.2.0", default-features = false }
 

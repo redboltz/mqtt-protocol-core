@@ -35,7 +35,6 @@ use getset::{CopyGetters, Getters};
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::property::PropertiesToContinuousBuffer;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::IsPacketId;
 #[cfg(feature = "std")]
@@ -796,39 +795,6 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// GenericPacketDisplay implementation for PUBCOMP packets.
-///
-/// This trait provides unified display formatting for all MQTT packet types,
-/// enabling consistent output across different packet implementations.
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::prelude::*;
-///
-/// let pubcomp = mqtt::packet::v5_0::Pubcomp::builder()
-///     .packet_id(1u16)
-///     .build()
-///     .unwrap();
-///
-/// // Use generic display interface
-/// println!("{}", pubcomp); // Uses fmt_display
-/// println!("{:?}", pubcomp); // Uses fmt_debug
-/// ```
-impl<PacketIdType> GenericPacketDisplay for GenericPubcomp<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

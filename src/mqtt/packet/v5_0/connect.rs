@@ -35,7 +35,6 @@ use crate::mqtt::packet::json_bin_encode::escape_binary_json_string;
 use crate::mqtt::packet::mqtt_binary::MqttBinary;
 use crate::mqtt::packet::mqtt_string::MqttString;
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use core::convert::TryInto;
 
@@ -1305,43 +1304,6 @@ impl GenericPacketTrait for Connect {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implements generic packet display behavior for CONNECT packets
-///
-/// This trait provides standardized display formatting methods that work
-/// across different MQTT packet types. This allows for uniform handling of packets
-/// across different MQTT packet types. This enables uniform display handling in
-/// generic packet processing contexts.
-///
-/// # Purpose
-///
-/// Enables consistent display behavior when working with collections of different
-/// packet types or in generic packet processing scenarios.
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::packet::GenericPacketDisplay;
-/// use core::fmt::Write;
-///
-/// let connect = mqtt::packet::v5_0::Connect::builder()
-///     .client_id("display-generic")
-///     .build()
-///     .unwrap();
-///
-/// let mut output = String::new();
-/// write!(&mut output, "{}", connect).unwrap();
-/// ```
-impl GenericPacketDisplay for Connect {
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

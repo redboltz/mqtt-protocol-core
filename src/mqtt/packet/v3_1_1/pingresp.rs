@@ -31,7 +31,6 @@ use serde::Serialize;
 
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::result_code::MqttError;
 
@@ -468,36 +467,5 @@ impl GenericPacketTrait for Pingresp {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implements the generic packet display trait for PINGRESP packets
-///
-/// This trait provides a common interface for formatting MQTT packets,
-/// allowing them to be displayed consistently across different packet types.
-/// It supports both debug and display formatting modes.
-///
-/// # Methods
-///
-/// - `fmt_debug()`: Debug formatting (same as `Debug` trait)
-/// - `fmt_display()`: Display formatting (same as `Display` trait)
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::prelude::*;
-///
-/// let pingresp = mqtt::packet::v3_1_1::Pingresp::new();
-/// let generic_display: &dyn mqtt::packet::GenericPacketDisplay = &pingresp;
-/// println!("{}", format!("{generic_display:?}"));
-/// ```
-impl GenericPacketDisplay for Pingresp {
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }

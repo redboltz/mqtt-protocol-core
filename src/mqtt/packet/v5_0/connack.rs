@@ -34,7 +34,6 @@ use getset::{CopyGetters, Getters};
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::property::PropertiesToContinuousBuffer;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 #[cfg(feature = "std")]
 use crate::mqtt::packet::PropertiesToBuffers;
@@ -760,43 +759,6 @@ impl GenericPacketTrait for Connack {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implementation of `GenericPacketDisplay` for generic formatting operations
-///
-/// Provides a common interface for formatting operations that can be used generically
-/// across different MQTT packet types. This enables uniform display handling in
-/// collections and generic contexts.
-///
-/// # Methods
-///
-/// - `fmt_debug()`: Delegates to the Debug trait implementation
-/// - `fmt_display()`: Delegates to the Display trait implementation
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::packet::GenericPacketDisplay;
-/// use mqtt_protocol_core::mqtt::result_code::ConnectReasonCode;
-///
-/// let connack = mqtt::packet::v5_0::Connack::builder()
-///     .session_present(false)
-///     .reason_code(ConnectReasonCode::Success)
-///     .build()
-///     .unwrap();
-///
-/// // Use generic display methods
-/// println!("{}", format_args!("{}", connack)); // Uses fmt_display
-/// ```
-impl GenericPacketDisplay for Connack {
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
 

@@ -1,3 +1,10 @@
+# 0.7.10
+
+* Deprecate GenericPacketDisplay. Use Debug and Display instead. It will be removed in the next breaking release. #70
+* Remove repeated forwarding code for Debug/Display and Property. #69, #70
+* Remove unused dependencies (thiserror, delegate, strum, strum_macros) and update getset to 0.1.7. #70
+* Fix unreachable_code lint error on the latest stable toolchain. #70
+
 # 0.7.9
 * Add receive_maximum settings on connection create. #67
 * Add maximu_packet_size_recv settings on connection create. #67

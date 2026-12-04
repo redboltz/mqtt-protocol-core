@@ -1786,37 +1786,45 @@ pub enum Property {
     SharedSubscriptionAvailable(SharedSubscriptionAvailable),
 }
 
+/// Expands to a `match` over every [`Property`] variant that binds the inner
+/// property to `$p` and evaluates `$body` for it.
+macro_rules! property_dispatch {
+    ($value:expr, $p:ident => $body:expr) => {
+        match $value {
+            Property::PayloadFormatIndicator($p) => $body,
+            Property::MessageExpiryInterval($p) => $body,
+            Property::ContentType($p) => $body,
+            Property::ResponseTopic($p) => $body,
+            Property::CorrelationData($p) => $body,
+            Property::SubscriptionIdentifier($p) => $body,
+            Property::SessionExpiryInterval($p) => $body,
+            Property::AssignedClientIdentifier($p) => $body,
+            Property::ServerKeepAlive($p) => $body,
+            Property::AuthenticationMethod($p) => $body,
+            Property::AuthenticationData($p) => $body,
+            Property::RequestProblemInformation($p) => $body,
+            Property::WillDelayInterval($p) => $body,
+            Property::RequestResponseInformation($p) => $body,
+            Property::ResponseInformation($p) => $body,
+            Property::ServerReference($p) => $body,
+            Property::ReasonString($p) => $body,
+            Property::ReceiveMaximum($p) => $body,
+            Property::TopicAliasMaximum($p) => $body,
+            Property::TopicAlias($p) => $body,
+            Property::MaximumQos($p) => $body,
+            Property::RetainAvailable($p) => $body,
+            Property::UserProperty($p) => $body,
+            Property::MaximumPacketSize($p) => $body,
+            Property::WildcardSubscriptionAvailable($p) => $body,
+            Property::SubscriptionIdentifierAvailable($p) => $body,
+            Property::SharedSubscriptionAvailable($p) => $body,
+        }
+    };
+}
+
 impl fmt::Display for Property {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Property::PayloadFormatIndicator(p) => write!(f, "{p}"),
-            Property::MessageExpiryInterval(p) => write!(f, "{p}"),
-            Property::ContentType(p) => write!(f, "{p}"),
-            Property::ResponseTopic(p) => write!(f, "{p}"),
-            Property::CorrelationData(p) => write!(f, "{p}"),
-            Property::SubscriptionIdentifier(p) => write!(f, "{p}"),
-            Property::SessionExpiryInterval(p) => write!(f, "{p}"),
-            Property::AssignedClientIdentifier(p) => write!(f, "{p}"),
-            Property::ServerKeepAlive(p) => write!(f, "{p}"),
-            Property::AuthenticationMethod(p) => write!(f, "{p}"),
-            Property::AuthenticationData(p) => write!(f, "{p}"),
-            Property::RequestProblemInformation(p) => write!(f, "{p}"),
-            Property::WillDelayInterval(p) => write!(f, "{p}"),
-            Property::RequestResponseInformation(p) => write!(f, "{p}"),
-            Property::ResponseInformation(p) => write!(f, "{p}"),
-            Property::ServerReference(p) => write!(f, "{p}"),
-            Property::ReasonString(p) => write!(f, "{p}"),
-            Property::ReceiveMaximum(p) => write!(f, "{p}"),
-            Property::TopicAliasMaximum(p) => write!(f, "{p}"),
-            Property::TopicAlias(p) => write!(f, "{p}"),
-            Property::MaximumQos(p) => write!(f, "{p}"),
-            Property::RetainAvailable(p) => write!(f, "{p}"),
-            Property::UserProperty(p) => write!(f, "{p}"),
-            Property::MaximumPacketSize(p) => write!(f, "{p}"),
-            Property::WildcardSubscriptionAvailable(p) => write!(f, "{p}"),
-            Property::SubscriptionIdentifierAvailable(p) => write!(f, "{p}"),
-            Property::SharedSubscriptionAvailable(p) => write!(f, "{p}"),
-        }
+        property_dispatch!(self, p => fmt::Display::fmt(p, f))
     }
 }
 
@@ -1966,35 +1974,7 @@ impl Property {
     /// assert_eq!(prop.id(), mqtt::packet::PropertyId::MessageExpiryInterval);
     /// ```
     pub fn id(&self) -> PropertyId {
-        match self {
-            Property::PayloadFormatIndicator(p) => p.id(),
-            Property::MessageExpiryInterval(p) => p.id(),
-            Property::ContentType(p) => p.id(),
-            Property::ResponseTopic(p) => p.id(),
-            Property::CorrelationData(p) => p.id(),
-            Property::SubscriptionIdentifier(p) => p.id(),
-            Property::SessionExpiryInterval(p) => p.id(),
-            Property::AssignedClientIdentifier(p) => p.id(),
-            Property::ServerKeepAlive(p) => p.id(),
-            Property::AuthenticationMethod(p) => p.id(),
-            Property::AuthenticationData(p) => p.id(),
-            Property::RequestProblemInformation(p) => p.id(),
-            Property::WillDelayInterval(p) => p.id(),
-            Property::RequestResponseInformation(p) => p.id(),
-            Property::ResponseInformation(p) => p.id(),
-            Property::ServerReference(p) => p.id(),
-            Property::ReasonString(p) => p.id(),
-            Property::ReceiveMaximum(p) => p.id(),
-            Property::TopicAliasMaximum(p) => p.id(),
-            Property::TopicAlias(p) => p.id(),
-            Property::MaximumQos(p) => p.id(),
-            Property::RetainAvailable(p) => p.id(),
-            Property::UserProperty(p) => p.id(),
-            Property::MaximumPacketSize(p) => p.id(),
-            Property::WildcardSubscriptionAvailable(p) => p.id(),
-            Property::SubscriptionIdentifierAvailable(p) => p.id(),
-            Property::SharedSubscriptionAvailable(p) => p.id(),
-        }
+        property_dispatch!(self, p => p.id())
     }
 
     /// Get the encoded size of this property in bytes
@@ -2014,35 +1994,7 @@ impl Property {
     /// let size = prop.size(); // 1 byte ID + 4 bytes value = 5 bytes
     /// ```
     pub fn size(&self) -> usize {
-        match self {
-            Property::PayloadFormatIndicator(p) => p.size(),
-            Property::MessageExpiryInterval(p) => p.size(),
-            Property::ContentType(p) => p.size(),
-            Property::ResponseTopic(p) => p.size(),
-            Property::CorrelationData(p) => p.size(),
-            Property::SubscriptionIdentifier(p) => p.size(),
-            Property::SessionExpiryInterval(p) => p.size(),
-            Property::AssignedClientIdentifier(p) => p.size(),
-            Property::ServerKeepAlive(p) => p.size(),
-            Property::AuthenticationMethod(p) => p.size(),
-            Property::AuthenticationData(p) => p.size(),
-            Property::RequestProblemInformation(p) => p.size(),
-            Property::WillDelayInterval(p) => p.size(),
-            Property::RequestResponseInformation(p) => p.size(),
-            Property::ResponseInformation(p) => p.size(),
-            Property::ServerReference(p) => p.size(),
-            Property::ReasonString(p) => p.size(),
-            Property::ReceiveMaximum(p) => p.size(),
-            Property::TopicAliasMaximum(p) => p.size(),
-            Property::TopicAlias(p) => p.size(),
-            Property::MaximumQos(p) => p.size(),
-            Property::RetainAvailable(p) => p.size(),
-            Property::UserProperty(p) => p.size(),
-            Property::MaximumPacketSize(p) => p.size(),
-            Property::WildcardSubscriptionAvailable(p) => p.size(),
-            Property::SubscriptionIdentifierAvailable(p) => p.size(),
-            Property::SharedSubscriptionAvailable(p) => p.size(),
-        }
+        property_dispatch!(self, p => p.size())
     }
 
     /// Create IoSlice buffers for efficient network I/O
@@ -2065,35 +2017,7 @@ impl Property {
     /// ```
     #[cfg(feature = "std")]
     pub fn to_buffers(&self) -> Vec<IoSlice<'_>> {
-        match self {
-            Property::PayloadFormatIndicator(p) => p.to_buffers(),
-            Property::MessageExpiryInterval(p) => p.to_buffers(),
-            Property::ContentType(p) => p.to_buffers(),
-            Property::ResponseTopic(p) => p.to_buffers(),
-            Property::CorrelationData(p) => p.to_buffers(),
-            Property::SubscriptionIdentifier(p) => p.to_buffers(),
-            Property::SessionExpiryInterval(p) => p.to_buffers(),
-            Property::AssignedClientIdentifier(p) => p.to_buffers(),
-            Property::ServerKeepAlive(p) => p.to_buffers(),
-            Property::AuthenticationMethod(p) => p.to_buffers(),
-            Property::AuthenticationData(p) => p.to_buffers(),
-            Property::RequestProblemInformation(p) => p.to_buffers(),
-            Property::WillDelayInterval(p) => p.to_buffers(),
-            Property::RequestResponseInformation(p) => p.to_buffers(),
-            Property::ResponseInformation(p) => p.to_buffers(),
-            Property::ServerReference(p) => p.to_buffers(),
-            Property::ReasonString(p) => p.to_buffers(),
-            Property::ReceiveMaximum(p) => p.to_buffers(),
-            Property::TopicAliasMaximum(p) => p.to_buffers(),
-            Property::TopicAlias(p) => p.to_buffers(),
-            Property::MaximumQos(p) => p.to_buffers(),
-            Property::RetainAvailable(p) => p.to_buffers(),
-            Property::UserProperty(p) => p.to_buffers(),
-            Property::MaximumPacketSize(p) => p.to_buffers(),
-            Property::WildcardSubscriptionAvailable(p) => p.to_buffers(),
-            Property::SubscriptionIdentifierAvailable(p) => p.to_buffers(),
-            Property::SharedSubscriptionAvailable(p) => p.to_buffers(),
-        }
+        property_dispatch!(self, p => p.to_buffers())
     }
 
     /// Create a continuous buffer containing the complete property data
@@ -2118,35 +2042,7 @@ impl Property {
     ///
     /// [`to_buffers()`]: #method.to_buffers
     pub fn to_continuous_buffer(&self) -> Vec<u8> {
-        match self {
-            Property::PayloadFormatIndicator(p) => p.to_continuous_buffer(),
-            Property::MessageExpiryInterval(p) => p.to_continuous_buffer(),
-            Property::ContentType(p) => p.to_continuous_buffer(),
-            Property::ResponseTopic(p) => p.to_continuous_buffer(),
-            Property::CorrelationData(p) => p.to_continuous_buffer(),
-            Property::SubscriptionIdentifier(p) => p.to_continuous_buffer(),
-            Property::SessionExpiryInterval(p) => p.to_continuous_buffer(),
-            Property::AssignedClientIdentifier(p) => p.to_continuous_buffer(),
-            Property::ServerKeepAlive(p) => p.to_continuous_buffer(),
-            Property::AuthenticationMethod(p) => p.to_continuous_buffer(),
-            Property::AuthenticationData(p) => p.to_continuous_buffer(),
-            Property::RequestProblemInformation(p) => p.to_continuous_buffer(),
-            Property::WillDelayInterval(p) => p.to_continuous_buffer(),
-            Property::RequestResponseInformation(p) => p.to_continuous_buffer(),
-            Property::ResponseInformation(p) => p.to_continuous_buffer(),
-            Property::ServerReference(p) => p.to_continuous_buffer(),
-            Property::ReasonString(p) => p.to_continuous_buffer(),
-            Property::ReceiveMaximum(p) => p.to_continuous_buffer(),
-            Property::TopicAliasMaximum(p) => p.to_continuous_buffer(),
-            Property::TopicAlias(p) => p.to_continuous_buffer(),
-            Property::MaximumQos(p) => p.to_continuous_buffer(),
-            Property::RetainAvailable(p) => p.to_continuous_buffer(),
-            Property::UserProperty(p) => p.to_continuous_buffer(),
-            Property::MaximumPacketSize(p) => p.to_continuous_buffer(),
-            Property::WildcardSubscriptionAvailable(p) => p.to_continuous_buffer(),
-            Property::SubscriptionIdentifierAvailable(p) => p.to_continuous_buffer(),
-            Property::SharedSubscriptionAvailable(p) => p.to_continuous_buffer(),
-        }
+        property_dispatch!(self, p => p.to_continuous_buffer())
     }
 
     /// Parse a property from a byte sequence

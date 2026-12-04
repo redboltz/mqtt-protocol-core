@@ -37,7 +37,6 @@ use crate::mqtt::packet::mqtt_string::MqttString;
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::qos::Qos;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::{IntoPacketId, IsPacketId};
 use crate::mqtt::result_code::MqttError;
@@ -1195,25 +1194,5 @@ where
     /// Create a continuous buffer containing the complete packet data
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// GenericPacketDisplay implementation for PUBLISH packets
-///
-/// Provides unified display and debug formatting through the generic
-/// packet display trait. This enables consistent packet formatting
-/// across different packet types in the library.
-impl<PacketIdType> GenericPacketDisplay for GenericPublish<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    /// Formats the packet for debug output
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    /// Formats the packet for display output
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }

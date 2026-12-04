@@ -19,7 +19,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-use crate::mqtt::packet::enum_packet::{GenericPacket, GenericPacketDisplay, GenericPacketTrait};
+use crate::mqtt::packet::enum_packet::{GenericPacket, GenericPacketTrait};
 use crate::mqtt::packet::qos::Qos;
 use crate::mqtt::packet::v3_1_1;
 use crate::mqtt::packet::v5_0;
@@ -56,12 +56,25 @@ where
 // Type alias for commonly used u16 PacketIdType
 pub type StorePacket = GenericStorePacket<u16>;
 
+/// Expands to a `match` over every [`GenericStorePacket`] variant that binds the
+/// inner packet to `$p` and evaluates `$body` for it.
+macro_rules! store_packet_dispatch {
+    ($value:expr, $p:ident => $body:expr) => {
+        match $value {
+            GenericStorePacket::V3_1_1Publish($p) => $body,
+            GenericStorePacket::V3_1_1Pubrel($p) => $body,
+            GenericStorePacket::V5_0Publish($p) => $body,
+            GenericStorePacket::V5_0Pubrel($p) => $body,
+        }
+    };
+}
+
 impl<PacketIdType> core::fmt::Debug for GenericStorePacket<PacketIdType>
 where
     PacketIdType: IsPacketId + Serialize,
 {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_debug(f)
+        store_packet_dispatch!(self, p => core::fmt::Debug::fmt(p, f))
     }
 }
 
@@ -70,7 +83,7 @@ where
     PacketIdType: IsPacketId + Serialize,
 {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        self.fmt_display(f)
+        store_packet_dispatch!(self, p => core::fmt::Display::fmt(p, f))
     }
 }
 
@@ -79,54 +92,16 @@ where
     PacketIdType: IsPacketId + Serialize,
 {
     fn size(&self) -> usize {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.size(),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.size(),
-            GenericStorePacket::V5_0Publish(p) => p.size(),
-            GenericStorePacket::V5_0Pubrel(p) => p.size(),
-        }
+        store_packet_dispatch!(self, p => p.size())
     }
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.to_continuous_buffer(),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.to_continuous_buffer(),
-            GenericStorePacket::V5_0Publish(p) => p.to_continuous_buffer(),
-            GenericStorePacket::V5_0Pubrel(p) => p.to_continuous_buffer(),
-        }
+        store_packet_dispatch!(self, p => p.to_continuous_buffer())
     }
 
     #[cfg(feature = "std")]
     fn to_buffers(&self) -> Vec<IoSlice<'_>> {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.to_buffers(),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.to_buffers(),
-            GenericStorePacket::V5_0Publish(p) => p.to_buffers(),
-            GenericStorePacket::V5_0Pubrel(p) => p.to_buffers(),
-        }
-    }
-}
-
-impl<PacketIdType> GenericPacketDisplay for GenericStorePacket<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.fmt_debug(f),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.fmt_debug(f),
-            GenericStorePacket::V5_0Publish(p) => p.fmt_debug(f),
-            GenericStorePacket::V5_0Pubrel(p) => p.fmt_debug(f),
-        }
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        match self {
-            GenericStorePacket::V3_1_1Publish(p) => p.fmt_display(f),
-            GenericStorePacket::V3_1_1Pubrel(p) => p.fmt_display(f),
-            GenericStorePacket::V5_0Publish(p) => p.fmt_display(f),
-            GenericStorePacket::V5_0Pubrel(p) => p.fmt_display(f),
-        }
+        store_packet_dispatch!(self, p => p.to_buffers())
     }
 }
 

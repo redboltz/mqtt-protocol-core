@@ -37,7 +37,6 @@ use crate::mqtt::packet::mqtt_string::MqttString;
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::qos::Qos;
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::result_code::MqttError;
 use core::convert::TryInto;
@@ -1202,27 +1201,5 @@ impl GenericPacketTrait for Connect {
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implementation of GenericPacketDisplay for CONNECT packets
-///
-/// This trait provides a generic interface for packet display operations,
-/// allowing CONNECT packets to be formatted uniformly with other packet types.
-///
-/// The implementation delegates to the standard Debug and Display traits.
-impl GenericPacketDisplay for Connect {
-    /// Formats the packet using the Debug trait
-    ///
-    /// Delegates to the `Debug::fmt()` implementation.
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    /// Formats the packet using the Display trait
-    ///
-    /// Delegates to the `Display::fmt()` implementation.
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }

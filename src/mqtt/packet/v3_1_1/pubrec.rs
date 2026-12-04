@@ -34,7 +34,6 @@ use getset::{CopyGetters, Getters};
 
 use crate::mqtt::packet::packet_type::{FixedHeader, PacketType};
 use crate::mqtt::packet::variable_byte_integer::VariableByteInteger;
-use crate::mqtt::packet::GenericPacketDisplay;
 use crate::mqtt::packet::GenericPacketTrait;
 use crate::mqtt::packet::IsPacketId;
 use crate::mqtt::result_code::MqttError;
@@ -768,39 +767,5 @@ where
 
     fn to_continuous_buffer(&self) -> Vec<u8> {
         self.to_continuous_buffer()
-    }
-}
-
-/// Implementation of `GenericPacketDisplay` for PUBREC packets.
-///
-/// This trait provides consistent display and debug formatting for PUBREC packets
-/// when used in generic packet contexts. It delegates to the standard `Display`
-/// and `Debug` trait implementations.
-///
-/// # Examples
-///
-/// ```ignore
-/// use mqtt_protocol_core::mqtt;
-/// use mqtt_protocol_core::mqtt::prelude::*;
-///
-/// let pubrec = mqtt::packet::v3_1_1::Pubrec::builder()
-///     .packet_id(123u16)
-///     .build()
-///     .unwrap();
-///
-/// // Use in generic packet display contexts
-/// println!("{}", pubrec); // Uses fmt_display
-/// println!("{:?}", pubrec); // Uses fmt_debug
-/// ```
-impl<PacketIdType> GenericPacketDisplay for GenericPubrec<PacketIdType>
-where
-    PacketIdType: IsPacketId + Serialize,
-{
-    fn fmt_debug(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Debug::fmt(self, f)
-    }
-
-    fn fmt_display(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        core::fmt::Display::fmt(self, f)
     }
 }
